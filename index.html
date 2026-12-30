@@ -795,8 +795,16 @@ body, html {
 
     // ---------- Декорации (зацикленные) ----------
     var decor = [];
-    function makeDecor() {
+    function clearDecor() {
+        for (var i = 0; i < decor.length; i++) {
+            var o = decor[i];
+            o.traverse(function (c) { if (c.geometry) c.geometry.dispose(); });
+            scene.remove(o);
+        }
         decor.length = 0;
+    }
+    function makeDecor() {
+        clearDecor();
         for (var i = 0; i < 14; i++) {
             var side = i % 2 === 0 ? -1 : 1;
             var t = Math.random();
@@ -932,6 +940,10 @@ body, html {
         game.speed = CFG.startSpeed; game.difficulty = 0; game.time = 0;
         game.invuln = 0; game.shield = 0;
         sleigh.position.set(0, 3, 0);
+        sleigh.rotation.set(0, 0, 0);
+        targetX = 0; targetY = 3;
+        camera.position.set(0, 6.2, 11);
+        camera.lookAt(0, 3.6, -14);
         spawnTimer = 1.2;
         makeDecor();
         updateHUD();
